@@ -4,11 +4,11 @@ Tags: shipping, fulfillment, labels, pickup points, couriers
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.6.3
+Stable tag: 1.6.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
-Connect WooCommerce to Изпрати.БГ for local and international carrier rates, pickup points, order synchronization, and shipping labels.
+Connect WooCommerce to Изпрати.БГ for carrier rates, pickup points, order synchronization, and shipping labels.
 
 == Description ==
 
@@ -84,16 +84,10 @@ Yes. The extension supports both classic checkout and WooCommerce Cart and Check
 
 Use the support channel where you obtained the plugin: its WordPress.org support forum or the WooCommerce Marketplace support channel. General Изпрати.БГ documentation is available at https://izprati.bg/docs/.
 
-== Screenshots ==
-
-1. Checkout delivery options and Speedy locker selection on ironlogic.bg. Customer and account details are excluded.
-2. Pickup-point map showing supported Speedy lockers in Varna, with a list toggle and public location information.
-3. Connected Изпрати.БГ integration in WooCommerce administration, with the API credential masked.
-4. Automatic order synchronization, asynchronous import, and optional checkout attribution settings.
-5. Full WooCommerce order page with ready-label download and print controls. The preview uses the same order's existing, privacy-edited label image; company, customer, and tracking details are blurred.
-6. Existing Speedy label from the same order, with selective blur on the sender company name, personal details, tracking identifiers, barcode, and internal references.
-
 == Changelog ==
+
+= 1.6.4 - 2026-11-13 =
+* Added optional installation reporting to AccountPortal with explicit consent, durable retries, withdrawal and clone isolation. Shipping remains independent of reporting.
 
 = 1.6.3 - 2026-10-09 =
 
@@ -119,3 +113,15 @@ Use the support channel where you obtained the plugin: its WordPress.org support
 * Added explicit HPOS and Cart and Checkout blocks compatibility declarations.
 * Changed the extension license to GPL-2.0-or-later.
 * Added Marketplace-ready packaging and version validation.
+
+== Optional installation reporting ==
+
+Settings > Izprati reporting provides an optional, unchecked installation-reporting choice. No report is sent before an administrator opts in. All local features remain available without reporting.
+
+When enabled, the plugin sends the site URL, store name, an optional administrator-supplied contact email, software versions (plugin, WordPress, WooCommerce and PHP), locale, store country/currency, connection state, consent version/time, and event identifiers/times to https://account.tagontrack.app/api/v1/wordpress-installations. It reports after opt-in, on connection/version changes, and approximately daily when WordPress cron runs. No orders, products, credentials for shipping, passwords or customer records are included.
+
+AccountPortal records an unverified site observation and may notify internal staff through n8n. Reporting does not create a login, subscription, marketing consent, or access to an existing customer account. Account creation is a separate explicit flow. Disabling stops observations, removes queued reports and the local contact email, and attempts a minimal withdrawal notice. A silent site cannot be confirmed as uninstalled. Existing observations are subject to the service privacy policy.
+
+Service: https://account.tagontrack.app/
+Privacy: https://tagontrack.app/privacy
+Terms: https://tagontrack.app/terms
